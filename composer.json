@@ -16,7 +16,7 @@
         "php": "^5.3.3 || ^7.0 || ^8.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9.3"
+        "phpunit/phpunit": "^9.6"
     },
     "scripts": {
         "test": "phpunit"
@@ -26,5 +26,5 @@
             "Convert\\Converter\\": "src/"
         }
     },
-    "minimum-stability": "dev"
+    "minimum-stability": "stable"
 }
