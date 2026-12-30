@@ -151,24 +151,14 @@ class ConvertCode
     private function convertCodeToNumber(string $code): int
     {
         $arr_code = preg_split('//u', $code, -1, PREG_SPLIT_NO_EMPTY);
-        $digit = (int) count( $arr_code );
-        // One digit, return as array index from codes
-        if ($digit == 1) {
-            return array_search(max($arr_code), $this->codes);
+        if (count($arr_code) == 1) {
+            return array_search($arr_code[0], $this->codes, true);
         }
-        $sum = (int) -1;
-        $j = $digit -1;
-        for ($i = 0; $i < $digit; $i++) { 
-            $pos = array_search($arr_code[$i], $this->codes);
-            // var_dump( $digit );
-            $pw  = 62 ** $j;
-            $row = ($pw * $pos) - ($pw * $i) + 1;
-            $sum += $row; 
-            $j--;
+        $sum = 0;
+        foreach ($arr_code as $char) {
+            $sum = $sum * 62 + array_search($char, $this->codes, true);
         }
-
-        $digit += 1;
-        return $sum + (62 * ($digit - 1)) - 62;
+        return $sum + 62;
     }
 
     /** Convert from number to code
