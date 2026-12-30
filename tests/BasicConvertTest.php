@@ -41,6 +41,16 @@ final class BasicConvertTest extends TestCase
     );
   }
 
+  public function testConvertBackBeyondThreeChars(): void
+  {
+    foreach ([238390, 9007199254740991] as $i) {
+      $this->assertSame(
+        $i,
+        ConvertCode::ConvertFromCode(ConvertCode::ConvertToCode($i))
+      );
+    }
+  }
+
   public function testConvertBack(): void
   {
     // TODO: error on 42288 upper
